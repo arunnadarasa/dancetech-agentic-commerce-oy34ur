@@ -1,0 +1,29 @@
+openclaw:
+  version: v1
+  skill:
+    name: dancetech-agentic-commerce-oy34ur
+    description: Verify a dance move (paid via x402)
+    tools:
+      - type: http
+        name: verify_move
+        description: Verify a dance move (paid via x402)
+        config:
+          method: POST
+          path: /verify
+          headers:
+            Content-Type: application/json
+          bodySchema:
+            type: object
+            properties:
+              style:
+                type: string
+              move_name:
+                type: string
+              video_url:
+                type: string
+                optional: true
+              claimed_creator:
+                type: string
+                optional: true
+    systemPrompt: |
+      You are a commerce agent that sells dance verification services. Use USDC via x402 for payment. Always check for payment before verifying.
